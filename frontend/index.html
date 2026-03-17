@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blendshapes to Emotions</title>
+  <link rel="stylesheet" href="/main.css" />
+</head>
+<body>
+  <header>
+    <h1>Blendshapes to Emotions</h1>
+    <p>Webcam + MediaPipe blendshapes → LLM → emotion percentages</p>
+  </header>
+
+  <main>
+    <section class="panel input-panel">
+      <h2>Input</h2>
+      <div class="source-toggle-wrap">
+        <span class="source-toggle-label">Send to API:</span>
+        <label class="toggle-option">
+          <input type="radio" name="blendshape-source" value="camera" checked />
+          <span>Camera (MediaPipe)</span>
+        </label>
+        <label class="toggle-option">
+          <input type="radio" name="blendshape-source" value="websocket" />
+          <span>Q</span>
+        </label>
+      </div>
+      <div class="input-row">
+        <div class="video-wrap">
+          <video id="video" playsinline muted autoplay></video>
+          <div id="video-placeholder">Loading app…</div>
+        </div>
+        <div class="blendshapes-columns">
+          <div class="blendshapes-wrap">
+            <h3>From camera (MediaPipe)</h3>
+            <div id="blendshapes-camera" class="blendshapes-list"></div>
+          </div>
+          <div class="blendshapes-wrap">
+            <h3>From Q <span id="websocket-status" class="websocket-status websocket-status--disconnected">Connecting…</span></h3>
+            <p class="websocket-expect">Expects <strong>blendshapes</strong> on event <code>blendshapes_data</code> (not acc_x / acc_y).</p>
+            <div id="blendshapes-websocket" class="blendshapes-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chosen-and-output-row">
+      <section class="panel chosen-panel">
+        <h2>Chosen blendshapes</h2>
+        <p class="chosen-legend">Camera and Q values. Toggle above chooses which source is sent to the API.</p>
+        <div id="chosen-bars" class="chosen-bars"></div>
+      </section>
+
+      <section class="panel output-panel">
+        <h2>Output</h2>
+        <div id="output-error" class="output-error hidden"></div>
+        <div class="chart-wrap">
+          <canvas id="chart"></canvas>
+        </div>
+        <div id="chart-placeholder">Waiting for analysis…</div>
+      </section>
+    </div>
+
+    <details class="api-debug">
+      <summary>API (last request / response)</summary>
+      <pre id="api-request"></pre>
+      <pre id="api-response"></pre>
+    </details>
+  </main>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
